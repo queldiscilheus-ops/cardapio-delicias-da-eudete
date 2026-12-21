@@ -1,0 +1,2254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delícias da Eudete — Cardápio Digital</title>
+  <meta name="description" content="Cardápio digital da confeitaria artesanal Delícias da Eudete (@eudete_silva) em Ilhéus - BA." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FDF0E2;
+      --terracotta: #C06C43;
+      --terracotta-dark: #A65833;
+      --terracotta-soft: rgba(192, 108, 67, 0.12);
+      --cocoa: #6E4B3A;
+      --cocoa-light: #8C6755;
+      --cherry: #8F1D21;
+      --cherry-soft: rgba(143, 29, 33, 0.1);
+      --white: #FFFFFF;
+      --border-soft: rgba(110, 75, 58, 0.14);
+      --shadow-card: 0 4px 16px rgba(110, 75, 58, 0.08);
+      --shadow-bar: 0 -6px 24px rgba(110, 75, 58, 0.14);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--cocoa);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 112px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .app-container {
+      max-width: 680px;
+      margin: 14px auto 24px;
+      padding: 16px 16px 28px;
+      background: rgba(253, 240, 226, 0.94);
+      border-radius: 22px;
+      box-shadow: 0 10px 36px rgba(110, 75, 58, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      position: relative;
+    }
+
+    @media (max-width: 680px) {
+      .app-container {
+        margin: 0 auto;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+    }
+
+    /* Fundo Mosaico com Fotos Reais */
+    .bg-mosaic {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      grid-auto-rows: 150px;
+      gap: 8px;
+      padding: 8px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bg-mosaic::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(253, 240, 226, 0.72);
+      pointer-events: none;
+    }
+
+    .bg-mosaic-tile {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+      filter: blur(4px);
+      transform: scale(1.04);
+      display: block;
+    }
+
+    /* Header */
+    .hero-header {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 24px 18px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--terracotta), var(--cherry), var(--terracotta));
+    }
+
+    .brand-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.2rem, 7vw, 2.9rem);
+      font-weight: 700;
+      color: var(--terracotta);
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .brand-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--cocoa);
+    }
+
+    .insta-link {
+      color: var(--terracotta);
+      text-decoration: none;
+      background: var(--terracotta-soft);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      transition: background-color 0.2s ease;
+    }
+
+    .insta-link:hover {
+      background: rgba(192, 108, 67, 0.2);
+    }
+
+    .location-tag {
+      color: var(--cocoa-light);
+      font-weight: 600;
+    }
+
+    .notices-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+      background: var(--bg-cream);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .notice-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--cocoa);
+      font-weight: 600;
+    }
+
+    .notice-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    /* Top Tabs */
+    .top-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 16px 0 14px;
+      background: var(--white);
+      padding: 6px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-soft);
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--cocoa);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 10px 8px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 480px) {
+      .tab-btn {
+        font-size: 0.92rem;
+        padding: 11px 12px;
+      }
+    }
+
+    .tab-btn.active {
+      background: var(--terracotta);
+      color: var(--white);
+      box-shadow: 0 3px 10px rgba(192, 108, 67, 0.3);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Category Quick Filter (Sticky iFood-style) */
+    .category-nav-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(253, 240, 226, 0.96);
+      backdrop-filter: blur(6px);
+      padding: 8px 0 10px;
+      margin: 0 -4px 12px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .category-nav-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cat-scroll-btn {
+      display: none;
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: var(--white);
+      color: var(--terracotta);
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(110, 75, 58, 0.1);
+      transition: all 0.15s ease;
+    }
+
+    .cat-scroll-btn:hover:not(:disabled) {
+      background: var(--terracotta);
+      color: var(--white);
+      border-color: var(--terracotta);
+    }
+
+    .cat-scroll-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .cat-scroll-btn {
+        display: inline-flex;
+      }
+    }
+
+    .category-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scroll-behavior: smooth;
+      flex: 1;
+      padding: 2px 4px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(192, 108, 67, 0.35) transparent;
+    }
+
+    .category-pills::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .category-pills::-webkit-scrollbar-thumb {
+      background: rgba(192, 108, 67, 0.35);
+      border-radius: 999px;
+    }
+
+    .cat-pill {
+      flex-shrink: 0;
+      text-decoration: none;
+      background: var(--white);
+      color: var(--cocoa);
+      border: 1px solid var(--border-soft);
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .cat-pill:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+    }
+
+    .cat-pill.active {
+      background: var(--terracotta);
+      color: var(--white);
+      border-color: var(--terracotta);
+      box-shadow: 0 2px 8px rgba(192, 108, 67, 0.28);
+    }
+
+    /* Menu Sections */
+    .menu-section {
+      margin-bottom: 22px;
+      scroll-margin-top: 66px;
+    }
+
+    .section-header {
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .section-subtitle {
+      font-size: 0.84rem;
+      color: var(--cocoa-light);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .badge-cherry {
+      display: inline-block;
+      background: var(--cherry);
+      color: var(--white);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.02em;
+    }
+
+    .badge-cherry-soft {
+      display: inline-block;
+      background: var(--cherry-soft);
+      color: var(--cherry);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      margin-top: 5px;
+    }
+
+    .items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .menu-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.2s ease;
+    }
+
+    .menu-card-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .cake-options {
+      width: 100%;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-soft);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .cake-options {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .cake-field-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--cocoa);
+      margin-bottom: 4px;
+    }
+
+    .cake-field-input {
+      width: 100%;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--cocoa);
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 8px 11px;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .cake-field-input:focus {
+      border-color: var(--terracotta);
+      background: var(--white);
+    }
+
+    .cake-field-input.invalid {
+      border-color: var(--cherry);
+      background: var(--cherry-soft);
+    }
+
+    .cake-validation-msg {
+      grid-column: 1 / -1;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--cherry);
+    }
+
+    .menu-card.has-qty {
+      border-color: var(--terracotta);
+    }
+
+    .item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--cocoa);
+      line-height: 1.3;
+    }
+
+    .item-note {
+      font-size: 0.82rem;
+      color: var(--cocoa-light);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .item-price-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .item-price {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--terracotta);
+    }
+
+    .item-price-strike {
+      font-size: 0.85rem;
+      color: var(--cocoa-light);
+      text-decoration: line-through;
+      font-weight: 600;
+    }
+
+    .item-subtotal {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cocoa);
+      background: var(--bg-cream);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Quantity Stepper */
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-cream);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--white);
+      color: var(--terracotta);
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(110, 75, 58, 0.1);
+      transition: all 0.15s ease;
+    }
+
+    .qty-btn.plus {
+      background: var(--terracotta);
+      color: var(--white);
+    }
+
+    .qty-btn:active {
+      transform: scale(0.92);
+    }
+
+    .qty-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .qty-value {
+      min-width: 26px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--cocoa);
+    }
+
+    /* Fixed Bottom Bar */
+    .cart-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      box-shadow: var(--shadow-bar);
+      border-top: 1px solid var(--border-soft);
+      padding: 12px 16px;
+      z-index: 50;
+    }
+
+    .cart-bar.hidden {
+      display: none;
+    }
+
+    .cart-bar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cart-summary-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-count {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--cocoa-light);
+    }
+
+    .cart-total {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--cocoa);
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      background: var(--terracotta);
+      color: var(--white);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(192, 108, 67, 0.32);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--terracotta-dark);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 1rem;
+    }
+
+    /* Events & Modal Forms */
+    .form-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-soft);
+    }
+
+    .form-card-header {
+      margin-bottom: 16px;
+    }
+
+    .form-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.38rem;
+      color: var(--terracotta);
+      margin-bottom: 4px;
+    }
+
+    .form-card-desc {
+      font-size: 0.88rem;
+      color: var(--cocoa-light);
+      font-weight: 600;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--cocoa);
+      margin-bottom: 6px;
+    }
+
+    .req-star {
+      color: var(--cherry);
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--cocoa);
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--terracotta);
+      background: var(--white);
+    }
+
+    .form-textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .radio-group,
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .choice-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--cocoa);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .choice-card input {
+      accent-color: var(--terracotta);
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .choice-card:has(input:checked) {
+      border-color: var(--terracotta);
+      background: var(--terracotta-soft);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .form-error {
+      background: var(--cherry-soft);
+      color: var(--cherry);
+      border: 1px solid rgba(143, 29, 33, 0.25);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    /* Checkout Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(58, 36, 26, 0.56);
+      backdrop-filter: blur(3px);
+      z-index: 100;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-dialog {
+      background: var(--white);
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      border-radius: 22px 22px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    @media (min-width: 600px) {
+      .modal-dialog {
+        border-radius: var(--radius-lg);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+    }
+
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--white);
+      color: var(--cocoa);
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      padding: 16px 18px 22px;
+      overflow-y: auto;
+    }
+
+    .order-summary-box {
+      background: var(--bg-cream);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .summary-heading {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--terracotta);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 8px;
+    }
+
+    .summary-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border-soft);
+    }
+
+    .summary-items li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 700;
+    }
+
+    .payment-breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.9rem;
+    }
+
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+    }
+
+    .breakdown-row.total {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--terracotta);
+    }
+
+    .freight-reminder {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--cherry-soft);
+      color: var(--cherry);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .footer-credits {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--cocoa-light);
+      margin-top: 20px;
+    }
+
+    /* Galeria / Vitrine de Fotos */
+    .gallery-section {
+      margin-bottom: 18px;
+    }
+
+    .gallery-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    .gallery-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .gallery-hint {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cocoa-light);
+    }
+
+    .gallery-track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 8px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--terracotta-soft) transparent;
+    }
+
+    .gallery-card {
+      flex: 0 0 155px;
+      height: 155px;
+      scroll-snap-align: start;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-soft);
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(110, 75, 58, 0.16);
+    }
+
+    .gallery-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Lightbox */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(42, 24, 16, 0.85);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 92vw;
+      max-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-img {
+      max-width: 92vw;
+      max-height: 86vh;
+      object-fit: contain;
+      border-radius: 18px;
+      box-shadow: 0 14px 44px rgba(0, 0, 0, 0.45);
+      background: var(--white);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: var(--white);
+      color: var(--cocoa);
+      font-size: 1.4rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .item-price.quote-only {
+      font-size: 0.86rem;
+      color: var(--cherry);
+      background: var(--cherry-soft);
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .quote-reminder {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(192, 108, 67, 0.12);
+      color: var(--cocoa);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-mosaic" id="bg-mosaic" aria-hidden="true"></div>
+  <div class="app-container">
+    <!-- Cabeçalho -->
+    <header class="hero-header">
+      <h1 class="brand-title">Delícias da Eudete</h1>
+      <div class="brand-meta">
+        <a class="insta-link" href="https://instagram.com/eudete_silva" target="_blank" rel="noopener noreferrer">@eudete_silva</a>
+        <span class="location-tag">Ilhéus - BA</span>
+      </div>
+    </header>
+
+    <!-- Navegação Superior -->
+    <nav class="top-nav" aria-label="Navegação principal">
+      <button type="button" class="tab-btn active" data-tab="cardapio">Cardápio</button>
+      <button type="button" class="tab-btn" data-tab="eventos">Orçamento para Eventos</button>
+      <button type="button" class="tab-btn" data-tab="informacoes">Informações</button>
+    </nav>
+
+    <!-- ABA 1: CARDÁPIO -->
+    <main id="tab-cardapio" class="tab-panel active">
+      <div class="category-nav-sticky">
+        <div class="category-nav-bar">
+          <button type="button" class="cat-scroll-btn" id="cat-scroll-left" aria-label="Rolar categorias para a esquerda">‹</button>
+          <div class="category-pills" id="category-pills" aria-label="Categorias do cardápio">
+            <a class="cat-pill active" href="#cat-bolos">Bolos de Festa</a>
+            <a class="cat-pill" href="#cat-tortas">Torta de Pão / Salgado</a>
+            <a class="cat-pill" href="#cat-docinhos">Docinhos Gourmet</a>
+            <a class="cat-pill" href="#cat-bombom">Bombom de Travessa</a>
+            <a class="cat-pill" href="#cat-panetones">Panetones e Chocotones</a>
+            <a class="cat-pill" href="#cat-bem-casados">Bem-casados</a>
+            <a class="cat-pill" href="#cat-paes">Pães Caseiros</a>
+            <a class="cat-pill" href="#cat-bolos-caseiros">Bolos Caseiros</a>
+          </div>
+          <button type="button" class="cat-scroll-btn" id="cat-scroll-right" aria-label="Rolar categorias para a direita">›</button>
+        </div>
+      </div>
+
+      <section class="gallery-section" aria-label="Vitrine de fotos reais">
+        <div class="gallery-header">
+          <h2 class="gallery-title">Nossas Delícias</h2>
+          <span class="gallery-hint">Toque para ampliar &rarr;</span>
+        </div>
+        <div class="gallery-track" id="gallery-track"></div>
+      </section>
+
+      <div id="menu-sections-container"></div>
+    </main>
+
+    <!-- ABA 2: ORÇAMENTO PARA EVENTOS -->
+    <section id="tab-eventos" class="tab-panel" aria-label="Orçamento para Eventos">
+      <div class="form-card">
+        <div class="form-card-header">
+          <h2 class="form-card-title">Orçamento para Eventos</h2>
+          <p class="form-card-desc">Para grandes pedidos e encomendas personalizadas sob consulta.</p>
+        </div>
+
+        <form id="event-form" novalidate>
+          <div id="event-error" class="form-error hidden" role="alert"></div>
+
+          <div class="form-group">
+            <label class="form-label" for="event-name">Nome do cliente <span class="req-star">*</span></label>
+            <input class="form-input" type="text" id="event-name" placeholder="Seu nome completo" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="event-type">Tipo de evento</label>
+            <select class="form-select" id="event-type">
+              <option value="Casamento">Casamento</option>
+              <option value="Formatura">Formatura</option>
+              <option value="Confraternização">Confraternização</option>
+              <option value="Chá da tarde">Chá da tarde</option>
+              <option value="Aniversário / Outro">Aniversário / Outro</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="event-date">Data prevista do evento <span class="req-star">*</span></label>
+            <input class="form-input" type="date" id="event-date" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="event-guests">Quantidade estimada de convidados</label>
+            <input class="form-input" type="number" id="event-guests" min="1" placeholder="Ex.: 80" />
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">Itens de interesse</span>
+            <div class="checkbox-group">
+              <label class="choice-card">
+                <input type="checkbox" name="event-items" value="Bolos de festa" />
+                <span>Bolos de festa</span>
+              </label>
+              <label class="choice-card">
+                <input type="checkbox" name="event-items" value="Doces finos / tradicionais" />
+                <span>Doces finos / tradicionais</span>
+              </label>
+              <label class="choice-card">
+                <input type="checkbox" name="event-items" value="Tortas de pão / Bolos salgados" />
+                <span>Tortas de pão / Bolos salgados</span>
+              </label>
+              <label class="choice-card">
+                <input type="checkbox" name="event-items" value="Pão delícia / Empadas" />
+                <span>Pão delícia / Empadas</span>
+              </label>
+              <label class="choice-card">
+                <input type="checkbox" name="event-items" value="Mesa completa / Outro" />
+                <span>Mesa completa / Outro</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="event-notes">Detalhes, sabores desejados e observações</label>
+            <textarea class="form-textarea" id="event-notes" placeholder="Conte os sabores preferidos, tema ou observações sobre o evento..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary btn-full">Solicitar Orçamento no WhatsApp</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ABA 3: INFORMAÇÕES -->
+    <section id="tab-informacoes" class="tab-panel" aria-label="Informações">
+      <div class="form-card">
+        <div class="form-card-header">
+          <h2 class="form-card-title">Informações</h2>
+          <p class="form-card-desc">Pagamento, entregas e retirada em domicílio.</p>
+        </div>
+        <div class="notices-box">
+          <div class="notice-item">
+            <span class="notice-dot" aria-hidden="true"></span>
+            <span><strong>Pagamento:</strong> Dinheiro ou PIX (50% no fechamento do pedido e 50% na entrega).</span>
+          </div>
+          <div class="notice-item">
+            <span class="notice-dot" aria-hidden="true"></span>
+            <span><strong>Entregas:</strong> Ilhéus e região (valor via app 99/Uber a consultar).</span>
+          </div>
+          <div class="notice-item">
+            <span class="notice-dot" aria-hidden="true"></span>
+            <span><strong>Retirada em domicílio:</strong> Rua Lírio, 436, Nelson Costa — Ilhéus/BA, CEP 45656-150.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-credits">Delícias da Eudete • Rua Lírio, 436, Nelson Costa — Ilhéus/BA, CEP 45656-150 • @eudete_silva</p>
+  </div>
+
+  <!-- Lightbox de Fotos -->
+  <div id="photo-lightbox" class="lightbox-backdrop hidden" role="dialog" aria-modal="true" aria-label="Visualizar foto ampliada">
+    <div class="lightbox-content">
+      <button type="button" id="lightbox-close-btn" class="lightbox-close" aria-label="Fechar foto">&times;</button>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="Foto ampliada Delícias da Eudete" />
+    </div>
+  </div>
+
+  <!-- Barra fixa no rodapé (Cardápio) -->
+  <div id="cart-bar" class="cart-bar">
+    <div class="cart-bar-inner">
+      <div class="cart-summary-text">
+        <span id="cart-count" class="cart-count">0 itens selecionados</span>
+        <span id="cart-total" class="cart-total">R$ 0,00</span>
+      </div>
+      <button type="button" id="open-checkout-btn" class="btn-primary" disabled>Finalizar Pedido</button>
+    </div>
+  </div>
+
+  <!-- Modal de Finalização de Pedido -->
+  <div id="checkout-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="checkout-modal-title" class="modal-title">Finalizar Pedido</h2>
+        <button type="button" id="close-modal-btn" class="modal-close" aria-label="Fechar modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="order-summary-box">
+          <div class="summary-heading">Resumo do Pedido</div>
+          <ul id="modal-summary-items" class="summary-items"></ul>
+          <div class="payment-breakdown">
+            <div class="breakdown-row total">
+              <span>Total estimado dos produtos</span>
+              <span id="modal-total">R$ 0,00</span>
+            </div>
+            <div class="breakdown-row">
+              <span>50% de entrada (no fechamento do pedido)</span>
+              <span id="modal-deposit">R$ 0,00</span>
+            </div>
+            <div class="breakdown-row">
+              <span>50% restante (na entrega)</span>
+              <span id="modal-remaining">R$ 0,00</span>
+            </div>
+          </div>
+          <div id="modal-freight-reminder" class="freight-reminder hidden">
+            Lembrete: o frete via app 99/Uber é à parte (valor a consultar).
+          </div>
+          <div id="modal-quote-reminder" class="quote-reminder hidden">
+            Observação: os itens marcados como "Sob encomenda / valor a confirmar" não entram no cálculo dos 50% e terão o valor confirmado no atendimento pelo WhatsApp.
+          </div>
+        </div>
+
+        <form id="checkout-form" novalidate>
+          <div id="checkout-error" class="form-error hidden" role="alert"></div>
+
+          <div class="form-group">
+            <label class="form-label" for="client-name">Nome do cliente <span class="req-star">*</span></label>
+            <input class="form-input" type="text" id="client-name" placeholder="Seu nome completo" required />
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">Opção de recebimento</span>
+            <div class="radio-group">
+              <label class="choice-card">
+                <input type="radio" name="delivery-type" value="Retirada em domicílio (Rua Lírio, 436, Nelson Costa — Ilhéus/BA, CEP 45656-150)" checked />
+                <span>Retirada em domicílio (Rua Lírio, 436, Nelson Costa — Ilhéus/BA, CEP 45656-150)</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="delivery-type" value="Entrega (Ilhéus e região — taxa 99/Uber a consultar)" />
+                <span>Entrega (Ilhéus e região — taxa 99/Uber a consultar)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group hidden" id="address-group">
+            <label class="form-label" for="client-address">Endereço completo <span class="req-star">*</span></label>
+            <textarea class="form-textarea" id="client-address" placeholder="Rua, número, bairro, ponto de referência..." style="min-height: 70px;"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="order-date">Data desejada para o pedido <span class="req-star">*</span></label>
+            <input class="form-input" type="date" id="order-date" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="order-notes">Sabor(es) / Recheio(s) / Observações</label>
+            <textarea class="form-textarea" id="order-notes" placeholder="Informe aqui os sabores/recheios dos bolos, panetones (chocolate ou frutas cristalizadas) e demais observações..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">Forma de pagamento</span>
+            <div class="radio-group">
+              <label class="choice-card">
+                <input type="radio" name="payment-method" value="PIX" checked />
+                <span>PIX</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="payment-method" value="Dinheiro" />
+                <span>Dinheiro</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary btn-full">Enviar Pedido no WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const WHATSAPP_NUMBER = "5573988844060";
+
+      const MENU_CATEGORIES = [
+        {
+          id: "cat-bolos",
+          title: "Bolos de Festa",
+          subtitle: "",
+          badge: "",
+          items: [
+            { id: "bolo-aro-20", name: "Aro 20", note: "escolha seu recheio/sabor", price: 110 },
+            { id: "bolo-aro-25", name: "Aro 25 (27 a 30 fatias)", note: "média / sob consulta", price: 180 },
+            { id: "bolo-aro-30", name: "Aro 30", note: "média / sob consulta", price: 320 }
+          ]
+        },
+        {
+          id: "cat-tortas",
+          title: "Torta de Pão / Bolo Salgado",
+          subtitle: "",
+          badge: "",
+          items: [
+            { id: "torta-frango", name: "Frango com requeijão cremoso (25 fatias / 2 recheios)", note: "", price: 170 },
+            { id: "torta-sardinha", name: "Sardinha com ervas finas (25 fatias / 2 recheios)", note: "", price: 170 },
+            { id: "torta-tomate", name: "Tomate seco com ricota (25 fatias / 2 recheios)", note: "", price: 190 }
+          ]
+        },
+        {
+          id: "cat-docinhos",
+          title: "Docinhos Gourmet",
+          subtitle: "Valores por unidade",
+          badge: "",
+          items: [
+            { id: "doce-brigadeiro", name: "Brigadeiro", note: "unidade", price: 5 },
+            { id: "doce-beijinho", name: "Beijinho", note: "unidade", price: 4 },
+            { id: "doce-uva", name: "Uva coberta", note: "unidade", price: 4 },
+            { id: "doce-finos", name: "Doces finos", note: "unidade", price: 4 }
+          ]
+        },
+        {
+          id: "cat-bombom",
+          title: "Bombom de Travessa",
+          subtitle: "Travessa de 2 litros",
+          badge: "",
+          items: [
+            { id: "bombom-ninho", name: "Ninho com morango", note: "2 litros", price: 110 },
+            { id: "bombom-banoffe", name: "Banoffe", note: "2 litros", price: 100 },
+            { id: "bombom-uva", name: "Uva", note: "2 litros", price: 90 }
+          ]
+        },
+        {
+          id: "cat-panetones",
+          title: "Panetones e Chocotones",
+          subtitle: "Sabores: chocolate ou frutas cristalizadas",
+          badge: "Sazonal",
+          items: [
+            {
+              id: "panetone-mini",
+              name: "Mini",
+              note: "Acima de 30 unidades: R$ 5,00/un.",
+              price: 7,
+              bulkThreshold: 30,
+              bulkPrice: 5
+            },
+            { id: "panetone-tradicional", name: "Tradicional (500g)", note: "", price: 25 }
+          ]
+        },
+        {
+          id: "cat-bem-casados",
+          title: "Bem-Casados",
+          subtitle: "Valores por unidade",
+          badge: "",
+          items: [
+            { id: "bem-casado-sem", name: "Bem-casado sem embalagem", note: "unidade", price: 8 },
+            { id: "bem-casado-com", name: "Bem-casado com embalagem (fita e forma de acetato)", note: "unidade", price: 12 }
+          ]
+        },
+        {
+          id: "cat-paes",
+          title: "Pães Caseiros",
+          subtitle: "Sob encomenda / valor a confirmar",
+          badge: "",
+          items: [
+            {
+              id: "pao-integral",
+              name: "Pão Caseiro Integral 80%",
+              note: "Sob encomenda / valor a confirmar",
+              price: null,
+              flavors: [
+                "Banana com canela",
+                "Passas",
+                "Linhaça",
+                "Gergelim",
+                "Granola",
+                "Aveia",
+                "Cebola",
+                "Azeitonas",
+                "Ameixa"
+              ]
+            },
+            {
+              id: "rosca-doce",
+              name: "Rosca Doce",
+              note: "Sob encomenda / valor a confirmar",
+              price: null
+            },
+            {
+              id: "pao-recheado",
+              name: "Pão Recheado",
+              note: "Sob encomenda / valor a confirmar",
+              price: null,
+              flavors: ["Doce de leite", "Creme de avelã", "Goiabada"]
+            }
+          ]
+        },
+        {
+          id: "cat-bolos-caseiros",
+          title: "Bolos Caseiros Comuns (sob encomenda)",
+          subtitle: "Sob encomenda / valor a confirmar",
+          badge: "",
+          items: [
+            { id: "bolo-aipim", name: "Bolo de Aipim", note: "Sob encomenda / valor a confirmar", price: null },
+            { id: "bolo-puba", name: "Bolo de Puba", note: "Sob encomenda / valor a confirmar", price: null }
+          ]
+        }
+      ];
+
+      const quantities = {};
+      const cakeCustomizations = {};
+      const cakeValidationErrors = {};
+      const flavorSelections = {};
+      const allItemsById = {};
+      MENU_CATEGORIES.forEach((cat) => {
+        cat.items.forEach((item) => {
+          quantities[item.id] = 0;
+          if (cat.id === "cat-bolos") {
+            cakeCustomizations[item.id] = { massa: "", recheio: "" };
+            cakeValidationErrors[item.id] = "";
+          }
+          if (item.flavors && item.flavors.length > 0) {
+            flavorSelections[item.id] = item.flavors[0];
+          }
+          allItemsById[item.id] = { ...item, categoryId: cat.id, categoryTitle: cat.title };
+        });
+      });
+
+      function formatBRL(value) {
+        return value.toLocaleString("pt-BR", {
+          style: "currency",
+          currency: "BRL"
+        });
+      }
+
+      function formatDateBR(isoDate) {
+        if (!isoDate || !isoDate.includes("-")) return isoDate;
+        const [year, month, day] = isoDate.split("-");
+        return `${day}/${month}/${year}`;
+      }
+
+      function getEffectiveUnitPrice(item, qty) {
+        if (item.price === null || item.price === undefined) {
+          return null;
+        }
+        if (item.bulkThreshold && qty > item.bulkThreshold) {
+          return item.bulkPrice;
+        }
+        return item.price;
+      }
+
+      // Render Menu
+      const menuContainer = document.getElementById("menu-sections-container");
+
+      function renderMenu() {
+        menuContainer.innerHTML = "";
+
+        MENU_CATEGORIES.forEach((cat) => {
+          const section = document.createElement("section");
+          section.className = "menu-section";
+          section.id = cat.id;
+
+          const header = document.createElement("div");
+          header.className = "section-header";
+
+          const title = document.createElement("h2");
+          title.className = "section-title";
+          title.textContent = cat.title;
+
+          if (cat.badge) {
+            const badge = document.createElement("span");
+            badge.className = "badge-cherry";
+            badge.textContent = cat.badge;
+            title.appendChild(badge);
+          }
+
+          header.appendChild(title);
+
+          if (cat.subtitle) {
+            const sub = document.createElement("p");
+            sub.className = "section-subtitle";
+            sub.textContent = cat.subtitle;
+            header.appendChild(sub);
+          }
+
+          section.appendChild(header);
+
+          const list = document.createElement("div");
+          list.className = "items-list";
+
+          cat.items.forEach((item) => {
+            const qty = quantities[item.id] || 0;
+            const unitPrice = getEffectiveUnitPrice(item, qty);
+            const isBulkActive = Boolean(item.bulkThreshold && qty > item.bulkThreshold);
+
+            const card = document.createElement("article");
+            card.className = "menu-card" + (qty > 0 ? " has-qty" : "");
+            card.dataset.itemId = item.id;
+
+            const mainRow = document.createElement("div");
+            mainRow.className = "menu-card-main";
+
+            const info = document.createElement("div");
+            info.className = "item-info";
+
+            const nameEl = document.createElement("div");
+            nameEl.className = "item-name";
+            nameEl.textContent = item.name;
+            info.appendChild(nameEl);
+
+            if (item.note) {
+              const noteEl = document.createElement("div");
+              noteEl.className = "item-note";
+              noteEl.textContent = item.note;
+              info.appendChild(noteEl);
+            }
+
+            if (isBulkActive) {
+              const promoBadge = document.createElement("span");
+              promoBadge.className = "badge-cherry-soft";
+              promoBadge.textContent = "Valor promocional aplicado (> 30 un.)";
+              info.appendChild(promoBadge);
+            }
+
+            const priceRow = document.createElement("div");
+            priceRow.className = "item-price-row";
+
+            if (isBulkActive) {
+              const strike = document.createElement("span");
+              strike.className = "item-price-strike";
+              strike.textContent = formatBRL(item.price);
+              priceRow.appendChild(strike);
+            }
+
+            const priceEl = document.createElement("span");
+            if (unitPrice === null) {
+              priceEl.className = "item-price quote-only";
+              priceEl.textContent = "Sob encomenda / valor a confirmar";
+            } else {
+              priceEl.className = "item-price";
+              priceEl.textContent = formatBRL(unitPrice);
+            }
+            priceRow.appendChild(priceEl);
+
+            if (qty > 0 && unitPrice !== null) {
+              const subEl = document.createElement("span");
+              subEl.className = "item-subtotal";
+              subEl.textContent = `Subtotal: ${formatBRL(unitPrice * qty)}`;
+              priceRow.appendChild(subEl);
+            }
+
+            info.appendChild(priceRow);
+
+            const stepper = document.createElement("div");
+            stepper.className = "qty-control";
+
+            const minusBtn = document.createElement("button");
+            minusBtn.type = "button";
+            minusBtn.className = "qty-btn";
+            minusBtn.textContent = "−";
+            minusBtn.disabled = qty === 0;
+            minusBtn.setAttribute("aria-label", `Remover ${item.name}`);
+            minusBtn.addEventListener("click", () => updateQty(item.id, -1));
+
+            const qtySpan = document.createElement("span");
+            qtySpan.className = "qty-value";
+            qtySpan.textContent = String(qty);
+
+            const plusBtn = document.createElement("button");
+            plusBtn.type = "button";
+            plusBtn.className = "qty-btn plus";
+            plusBtn.textContent = "+";
+            plusBtn.setAttribute("aria-label", `Adicionar ${item.name}`);
+            plusBtn.addEventListener("click", () => updateQty(item.id, 1));
+
+            stepper.appendChild(minusBtn);
+            stepper.appendChild(qtySpan);
+            stepper.appendChild(plusBtn);
+
+            mainRow.appendChild(info);
+            mainRow.appendChild(stepper);
+            card.appendChild(mainRow);
+
+            if (cat.id === "cat-bolos" && qty > 0) {
+              const custom = cakeCustomizations[item.id] || { massa: "", recheio: "" };
+              const errorMsg = cakeValidationErrors[item.id] || "";
+
+              const cakeOptions = document.createElement("div");
+              cakeOptions.className = "cake-options";
+
+              const massaWrap = document.createElement("div");
+              const massaLabel = document.createElement("label");
+              massaLabel.className = "cake-field-label";
+              massaLabel.htmlFor = `${item.id}-massa`;
+              massaLabel.innerHTML = 'Escolha da Massa <span class="req-star">*</span>';
+
+              const massaInput = document.createElement("input");
+              massaInput.type = "text";
+              massaInput.id = `${item.id}-massa`;
+              massaInput.className =
+                "cake-field-input" + (errorMsg && !custom.massa.trim() ? " invalid" : "");
+              massaInput.placeholder = "Ex.: branca, chocolate, etc.";
+              massaInput.value = custom.massa;
+              massaInput.addEventListener("input", (e) => {
+                cakeCustomizations[item.id].massa = e.target.value;
+                if (cakeValidationErrors[item.id] && e.target.value.trim() && cakeCustomizations[item.id].recheio.trim()) {
+                  cakeValidationErrors[item.id] = "";
+                  const msgEl = cakeOptions.querySelector(".cake-validation-msg");
+                  if (msgEl) msgEl.remove();
+                }
+                if (e.target.value.trim()) {
+                  massaInput.classList.remove("invalid");
+                }
+              });
+
+              massaWrap.appendChild(massaLabel);
+              massaWrap.appendChild(massaInput);
+
+              const recheioWrap = document.createElement("div");
+              const recheioLabel = document.createElement("label");
+              recheioLabel.className = "cake-field-label";
+              recheioLabel.htmlFor = `${item.id}-recheio`;
+              recheioLabel.innerHTML = 'Escolha do Recheio <span class="req-star">*</span>';
+
+              const recheioInput = document.createElement("input");
+              recheioInput.type = "text";
+              recheioInput.id = `${item.id}-recheio`;
+              recheioInput.className =
+                "cake-field-input" + (errorMsg && !custom.recheio.trim() ? " invalid" : "");
+              recheioInput.placeholder = "Ex.: ninho, brigadeiro, etc.";
+              recheioInput.value = custom.recheio;
+              recheioInput.addEventListener("input", (e) => {
+                cakeCustomizations[item.id].recheio = e.target.value;
+                if (cakeValidationErrors[item.id] && e.target.value.trim() && cakeCustomizations[item.id].massa.trim()) {
+                  cakeValidationErrors[item.id] = "";
+                  const msgEl = cakeOptions.querySelector(".cake-validation-msg");
+                  if (msgEl) msgEl.remove();
+                }
+                if (e.target.value.trim()) {
+                  recheioInput.classList.remove("invalid");
+                }
+              });
+
+              recheioWrap.appendChild(recheioLabel);
+              recheioWrap.appendChild(recheioInput);
+
+              cakeOptions.appendChild(massaWrap);
+              cakeOptions.appendChild(recheioWrap);
+
+              if (errorMsg) {
+                const errEl = document.createElement("div");
+                errEl.className = "cake-validation-msg";
+                errEl.textContent = errorMsg;
+                cakeOptions.appendChild(errEl);
+              }
+
+              card.appendChild(cakeOptions);
+            }
+
+            if (item.flavors && item.flavors.length > 0 && qty > 0) {
+              const flavorBox = document.createElement("div");
+              flavorBox.className = "cake-options";
+
+              const flavorWrap = document.createElement("div");
+              flavorWrap.style.gridColumn = "1 / -1";
+
+              const flavorLabel = document.createElement("label");
+              flavorLabel.className = "cake-field-label";
+              flavorLabel.htmlFor = `${item.id}-flavor`;
+              flavorLabel.textContent = "Escolha o sabor";
+
+              const flavorSelect = document.createElement("select");
+              flavorSelect.id = `${item.id}-flavor`;
+              flavorSelect.className = "cake-field-input";
+              item.flavors.forEach((flv) => {
+                const opt = document.createElement("option");
+                opt.value = flv;
+                opt.textContent = flv;
+                flavorSelect.appendChild(opt);
+              });
+              flavorSelect.value = flavorSelections[item.id] || item.flavors[0];
+              flavorSelect.addEventListener("change", (e) => {
+                flavorSelections[item.id] = e.target.value;
+              });
+
+              flavorWrap.appendChild(flavorLabel);
+              flavorWrap.appendChild(flavorSelect);
+              flavorBox.appendChild(flavorWrap);
+              card.appendChild(flavorBox);
+            }
+
+            list.appendChild(card);
+          });
+
+          section.appendChild(list);
+          menuContainer.appendChild(section);
+        });
+      }
+
+      function getCartTotals() {
+        let totalQty = 0;
+        let totalValue = 0;
+        let quoteQty = 0;
+        const selected = [];
+
+        MENU_CATEGORIES.forEach((cat) => {
+          cat.items.forEach((item) => {
+            const qty = quantities[item.id] || 0;
+            if (qty > 0) {
+              const unitPrice = getEffectiveUnitPrice(item, qty);
+              const isQuoteOnly = unitPrice === null;
+              const subtotal = isQuoteOnly ? null : unitPrice * qty;
+              totalQty += qty;
+              if (isQuoteOnly) {
+                quoteQty += qty;
+              } else {
+                totalValue += subtotal;
+              }
+              selected.push({
+                ...item,
+                categoryId: cat.id,
+                categoryTitle: cat.title,
+                qty,
+                unitPrice,
+                subtotal,
+                isQuoteOnly
+              });
+            }
+          });
+        });
+
+        return { totalQty, totalValue, quoteQty, selected };
+      }
+
+      const cartCountEl = document.getElementById("cart-count");
+      const cartTotalEl = document.getElementById("cart-total");
+      const openCheckoutBtn = document.getElementById("open-checkout-btn");
+
+      function updateCartBar() {
+        const { totalQty, totalValue, quoteQty } = getCartTotals();
+        cartCountEl.textContent =
+          totalQty === 1 ? "1 item selecionado" : `${totalQty} itens selecionados`;
+        if (quoteQty > 0 && totalValue > 0) {
+          cartTotalEl.textContent = `${formatBRL(totalValue)} + a confirmar`;
+        } else if (quoteQty > 0 && totalValue === 0) {
+          cartTotalEl.textContent = "Valor a confirmar";
+        } else {
+          cartTotalEl.textContent = formatBRL(totalValue);
+        }
+        openCheckoutBtn.disabled = totalQty === 0;
+      }
+
+      function updateQty(itemId, delta) {
+        const next = Math.max(0, (quantities[itemId] || 0) + delta);
+        quantities[itemId] = next;
+        renderMenu();
+        updateCartBar();
+      }
+
+      // Tabs Navigation
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+      const cartBar = document.getElementById("cart-bar");
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.tab;
+          tabBtns.forEach((b) => b.classList.toggle("active", b === btn));
+          tabPanels.forEach((p) => p.classList.toggle("active", p.id === `tab-${target}`));
+          cartBar.classList.toggle("hidden", target !== "cardapio");
+        });
+      });
+
+      // Checkout Modal
+      const checkoutModal = document.getElementById("checkout-modal");
+      const closeModalBtn = document.getElementById("close-modal-btn");
+      const modalSummaryItems = document.getElementById("modal-summary-items");
+      const modalTotal = document.getElementById("modal-total");
+      const modalDeposit = document.getElementById("modal-deposit");
+      const modalRemaining = document.getElementById("modal-remaining");
+      const modalFreightReminder = document.getElementById("modal-freight-reminder");
+      const modalQuoteReminder = document.getElementById("modal-quote-reminder");
+      const addressGroup = document.getElementById("address-group");
+      const clientAddressInput = document.getElementById("client-address");
+      const checkoutForm = document.getElementById("checkout-form");
+      const checkoutError = document.getElementById("checkout-error");
+
+      function updateDeliveryUI() {
+        const selectedDelivery = document.querySelector('input[name="delivery-type"]:checked').value;
+        const isDelivery = selectedDelivery.startsWith("Entrega");
+        addressGroup.classList.toggle("hidden", !isDelivery);
+        modalFreightReminder.classList.toggle("hidden", !isDelivery);
+        clientAddressInput.required = isDelivery;
+      }
+
+      document.querySelectorAll('input[name="delivery-type"]').forEach((radio) => {
+        radio.addEventListener("change", updateDeliveryUI);
+      });
+
+      function validateCakes() {
+        let firstInvalidId = null;
+        let firstInvalidField = null;
+
+        MENU_CATEGORIES.forEach((cat) => {
+          if (cat.id !== "cat-bolos") return;
+          cat.items.forEach((item) => {
+            const qty = quantities[item.id] || 0;
+            if (qty > 0) {
+              const custom = cakeCustomizations[item.id] || { massa: "", recheio: "" };
+              const missingMassa = !custom.massa.trim();
+              const missingRecheio = !custom.recheio.trim();
+              if (missingMassa || missingRecheio) {
+                cakeValidationErrors[item.id] =
+                  "Preencha a Massa e o Recheio do bolo antes de finalizar o pedido.";
+                if (!firstInvalidId) {
+                  firstInvalidId = item.id;
+                  firstInvalidField = missingMassa ? "massa" : "recheio";
+                }
+              } else {
+                cakeValidationErrors[item.id] = "";
+              }
+            } else {
+              cakeValidationErrors[item.id] = "";
+            }
+          });
+        });
+
+        if (firstInvalidId) {
+          renderMenu();
+          const targetInput = document.getElementById(`${firstInvalidId}-${firstInvalidField}`);
+          if (targetInput) {
+            targetInput.scrollIntoView({ behavior: "smooth", block: "center" });
+            targetInput.focus();
+          }
+          return false;
+        }
+        return true;
+      }
+
+      function openCheckoutModal() {
+        const { totalValue, quoteQty, selected } = getCartTotals();
+        if (selected.length === 0) return;
+        if (!validateCakes()) return;
+
+        modalSummaryItems.innerHTML = "";
+        selected.forEach((item) => {
+          const li = document.createElement("li");
+          const left = document.createElement("span");
+          if (item.categoryId === "cat-bolos") {
+            const custom = cakeCustomizations[item.id] || { massa: "", recheio: "" };
+            left.textContent = `${item.qty}x Bolo de Festa ${item.name} (Massa: ${custom.massa.trim()} | Recheio: ${custom.recheio.trim()})`;
+          } else if (item.flavors && item.flavors.length > 0) {
+            const flv = flavorSelections[item.id] || item.flavors[0];
+            left.textContent = `${item.qty}x ${item.name} — Sabor: ${flv} (${item.categoryTitle})`;
+          } else {
+            left.textContent = `${item.qty}x ${item.name} (${item.categoryTitle})`;
+          }
+          const right = document.createElement("span");
+          right.textContent = item.isQuoteOnly ? "Valor a confirmar" : formatBRL(item.subtotal);
+          li.appendChild(left);
+          li.appendChild(right);
+          modalSummaryItems.appendChild(li);
+        });
+
+        const half = totalValue / 2;
+        if (totalValue > 0) {
+          modalTotal.textContent = formatBRL(totalValue);
+          modalDeposit.textContent = formatBRL(half);
+          modalRemaining.textContent = formatBRL(half);
+        } else {
+          modalTotal.textContent = "Valor a confirmar";
+          modalDeposit.textContent = "A confirmar";
+          modalRemaining.textContent = "A confirmar";
+        }
+        modalQuoteReminder.classList.toggle("hidden", quoteQty === 0);
+
+        checkoutError.classList.add("hidden");
+        checkoutError.textContent = "";
+        updateDeliveryUI();
+
+        checkoutModal.classList.remove("hidden");
+        document.body.classList.add("modal-open");
+      }
+
+      function closeCheckoutModal() {
+        checkoutModal.classList.add("hidden");
+        document.body.classList.remove("modal-open");
+      }
+
+      openCheckoutBtn.addEventListener("click", openCheckoutModal);
+      closeModalBtn.addEventListener("click", closeCheckoutModal);
+      checkoutModal.addEventListener("click", (e) => {
+        if (e.target === checkoutModal) closeCheckoutModal();
+      });
+
+      checkoutForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        checkoutError.classList.add("hidden");
+
+        const clientName = document.getElementById("client-name").value.trim();
+        const deliveryType = document.querySelector('input[name="delivery-type"]:checked').value;
+        const isDelivery = deliveryType.startsWith("Entrega");
+        const clientAddress = clientAddressInput.value.trim();
+        const orderDate = document.getElementById("order-date").value;
+        const orderNotes = document.getElementById("order-notes").value.trim();
+        const paymentMethod = document.querySelector('input[name="payment-method"]:checked').value;
+
+        if (!clientName) {
+          checkoutError.textContent = "Por favor, informe o nome do cliente.";
+          checkoutError.classList.remove("hidden");
+          return;
+        }
+        if (isDelivery && !clientAddress) {
+          checkoutError.textContent = "Por favor, informe o endereço completo para entrega.";
+          checkoutError.classList.remove("hidden");
+          return;
+        }
+        if (!orderDate) {
+          checkoutError.textContent = "Por favor, selecione a data desejada para o pedido.";
+          checkoutError.classList.remove("hidden");
+          return;
+        }
+
+        const { totalValue, quoteQty, selected } = getCartTotals();
+        const half = totalValue / 2;
+
+        const lines = [
+          "*NOVO PEDIDO - DELÍCIAS DA EUDETE*",
+          "",
+          `*Cliente:* ${clientName}`,
+          `*Data desejada:* ${formatDateBR(orderDate)}`,
+          "",
+          "*Itens do pedido:*"
+        ];
+
+        selected.forEach((item) => {
+          if (item.categoryId === "cat-bolos") {
+            const custom = cakeCustomizations[item.id] || { massa: "", recheio: "" };
+            lines.push(
+              `• ${item.qty}x Bolo de Festa ${item.name} (${formatBRL(item.subtotal)})`
+            );
+            lines.push(`  Massa: ${custom.massa.trim()}`);
+            lines.push(`  Recheio: ${custom.recheio.trim()}`);
+          } else if (item.isQuoteOnly) {
+            const flvText =
+              item.flavors && item.flavors.length > 0
+                ? ` — Sabor: ${flavorSelections[item.id] || item.flavors[0]}`
+                : "";
+            lines.push(
+              `• ${item.qty}x ${item.name}${flvText} (${item.categoryTitle}) — *Sob encomenda (valor a confirmar)*`
+            );
+          } else {
+            lines.push(
+              `• ${item.qty}x ${item.name} (${item.categoryTitle}) — ${formatBRL(item.unitPrice)}/un. = *${formatBRL(item.subtotal)}*`
+            );
+          }
+        });
+
+        lines.push("");
+        lines.push(`*Sabor(es) / Recheio(s) / Observações:* ${orderNotes || "Não informado"}`);
+        lines.push("");
+        lines.push(`*Recebimento:* ${deliveryType}`);
+        if (isDelivery) {
+          lines.push(`*Endereço:* ${clientAddress}`);
+          lines.push("_Aviso: taxa de entrega via 99/Uber à parte (a consultar)._");
+        }
+        lines.push(`*Forma de pagamento:* ${paymentMethod}`);
+        lines.push("");
+        if (totalValue > 0) {
+          lines.push(`*Total estimado dos produtos (preço fixo):* ${formatBRL(totalValue)}`);
+          lines.push(`*Entrada (50% no fechamento):* ${formatBRL(half)}`);
+          lines.push(`*Restante (50% na entrega):* ${formatBRL(half)}`);
+          if (quoteQty > 0) {
+            lines.push(
+              "_Obs.: os itens sob encomenda (valor a confirmar) não estão inclusos no cálculo de 50% acima e serão confirmados no atendimento._"
+            );
+          }
+        } else {
+          lines.push("*Total estimado:* Valor a confirmar no atendimento (itens sob encomenda)");
+        }
+
+        const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+
+      // Events Form
+      const eventForm = document.getElementById("event-form");
+      const eventError = document.getElementById("event-error");
+
+      eventForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        eventError.classList.add("hidden");
+
+        const name = document.getElementById("event-name").value.trim();
+        const type = document.getElementById("event-type").value;
+        const date = document.getElementById("event-date").value;
+        const guests = document.getElementById("event-guests").value.trim();
+        const notes = document.getElementById("event-notes").value.trim();
+        const checkedItems = Array.from(
+          document.querySelectorAll('input[name="event-items"]:checked')
+        ).map((el) => el.value);
+
+        if (!name) {
+          eventError.textContent = "Por favor, informe o nome do cliente.";
+          eventError.classList.remove("hidden");
+          return;
+        }
+        if (!date) {
+          eventError.textContent = "Por favor, informe a data prevista do evento.";
+          eventError.classList.remove("hidden");
+          return;
+        }
+
+        const lines = [
+          "SOLICITAÇÃO DE ORÇAMENTO - EVENTO",
+          "",
+          `*Cliente:* ${name}`,
+          `*Tipo de evento:* ${type}`,
+          `*Data prevista:* ${formatDateBR(date)}`,
+          `*Nº estimado de convidados:* ${guests || "Não informado"}`,
+          `*Itens de interesse:* ${checkedItems.length ? checkedItems.join(", ") : "Não selecionado"}`,
+          `*Detalhes, sabores desejados e observações:* ${notes || "Não informado"}`
+        ];
+
+        const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+
+      // Initial render
+      renderMenu();
+      updateCartBar();
+
+      // Galeria e Mosaico de Fundo com todas as fotos reais da pasta FOTOS/
+      const GALLERY_PHOTOS = [
+        "BEM CASADO.png",
+        "BOLO CONFEITARIA.png",
+        "BOLO DE FESTA.jpg",
+        "BOLOS  TRADICIONAIS.png",
+        "BRIGADEIRO GOURMET FORMATURA.png",
+        "CAMAFEU.png",
+        "CHOCOTONES.png",
+        "CHÁ DA TARDE.jpg",
+        "DOCES FINOS ANIVERSÁRIO.png",
+        "DOCES FINOS.jpg",
+        "DOCES FINOS.png",
+        "EMPADAS.jpg",
+        "MESA DE CHÁ DA TARDE.jpg",
+        "MINI CHOCOTONE.png",
+        "PÃO DELÍCIA CASAMENTO.jpg",
+        "PÃO DELÍCIA.jpg",
+        "ROSCA RECHEADA DE COCO.png",
+        "ROSCA RECHEADA.png",
+        "TORTA DE PÃO.jpg",
+        "TORTELETTE.png",
+        "UVA COBERTA FORMATURA.png",
+        "UVA COBERTA.png"
+      ];
+
+      const galleryTrackEl = document.getElementById("gallery-track");
+      const bgMosaicEl = document.getElementById("bg-mosaic");
+      const lightboxEl = document.getElementById("photo-lightbox");
+      const lightboxImgEl = document.getElementById("lightbox-img");
+      const lightboxCloseBtn = document.getElementById("lightbox-close-btn");
+
+      function openLightbox(src) {
+        lightboxImgEl.src = src;
+        lightboxEl.classList.remove("hidden");
+        document.body.classList.add("modal-open");
+      }
+
+      function closeLightbox() {
+        lightboxEl.classList.add("hidden");
+        lightboxImgEl.src = "";
+        document.body.classList.remove("modal-open");
+      }
+
+      if (lightboxCloseBtn && lightboxEl) {
+        lightboxCloseBtn.addEventListener("click", closeLightbox);
+        lightboxEl.addEventListener("click", (e) => {
+          if (e.target === lightboxEl) closeLightbox();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !lightboxEl.classList.contains("hidden")) {
+            closeLightbox();
+          }
+        });
+      }
+
+      if (galleryTrackEl) {
+        GALLERY_PHOTOS.forEach((filename) => {
+          const src = `./FOTOS/${encodeURIComponent(filename)}`;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "gallery-card";
+          btn.setAttribute("aria-label", "Ampliar foto");
+
+          const img = document.createElement("img");
+          img.className = "gallery-img";
+          img.src = src;
+          img.alt = "Delícias da Eudete";
+          img.loading = "lazy";
+          img.onerror = () => {
+            btn.style.display = "none";
+          };
+
+          btn.addEventListener("click", () => openLightbox(src));
+          btn.appendChild(img);
+          galleryTrackEl.appendChild(btn);
+        });
+      }
+
+      if (bgMosaicEl) {
+        const totalTiles = Math.max(GALLERY_PHOTOS.length, 32);
+        for (let i = 0; i < totalTiles; i++) {
+          const filename = GALLERY_PHOTOS[i % GALLERY_PHOTOS.length];
+          const img = document.createElement("img");
+          img.className = "bg-mosaic-tile";
+          img.src = `./FOTOS/${encodeURIComponent(filename)}`;
+          img.alt = "";
+          img.loading = "lazy";
+          img.onerror = () => {
+            img.style.display = "none";
+          };
+          bgMosaicEl.appendChild(img);
+        }
+      }
+
+      // Sticky Category Bar: Desktop Arrows + Scroll Spy
+      const categoryPillsEl = document.getElementById("category-pills");
+      const catPills = Array.from(document.querySelectorAll("#category-pills .cat-pill"));
+      const catScrollLeftBtn = document.getElementById("cat-scroll-left");
+      const catScrollRightBtn = document.getElementById("cat-scroll-right");
+
+      function updateCatScrollButtons() {
+        if (!categoryPillsEl || !catScrollLeftBtn || !catScrollRightBtn) return;
+        const maxScroll = categoryPillsEl.scrollWidth - categoryPillsEl.clientWidth;
+        catScrollLeftBtn.disabled = categoryPillsEl.scrollLeft <= 2;
+        catScrollRightBtn.disabled = categoryPillsEl.scrollLeft >= maxScroll - 2;
+      }
+
+      if (catScrollLeftBtn && catScrollRightBtn && categoryPillsEl) {
+        catScrollLeftBtn.addEventListener("click", () => {
+          categoryPillsEl.scrollBy({ left: -180, behavior: "smooth" });
+        });
+        catScrollRightBtn.addEventListener("click", () => {
+          categoryPillsEl.scrollBy({ left: 180, behavior: "smooth" });
+        });
+        categoryPillsEl.addEventListener("scroll", updateCatScrollButtons, { passive: true });
+        window.addEventListener("resize", updateCatScrollButtons);
+        updateCatScrollButtons();
+      }
+
+      function setActiveCategoryPill(targetId) {
+        catPills.forEach((pill) => {
+          const isMatch = pill.getAttribute("href") === `#${targetId}`;
+          pill.classList.toggle("active", isMatch);
+          if (isMatch && categoryPillsEl) {
+            const targetLeft =
+              pill.offsetLeft - categoryPillsEl.clientWidth / 2 + pill.offsetWidth / 2;
+            categoryPillsEl.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+          }
+        });
+      }
+
+      catPills.forEach((pill) => {
+        pill.addEventListener("click", (e) => {
+          const href = pill.getAttribute("href");
+          if (href && href.startsWith("#")) {
+            e.preventDefault();
+            const targetEl = document.getElementById(href.slice(1));
+            if (targetEl) {
+              targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+              setActiveCategoryPill(targetEl.id);
+            }
+          }
+        });
+      });
+
+      function updateScrollSpy() {
+        const cardapioTab = document.getElementById("tab-cardapio");
+        if (!cardapioTab || !cardapioTab.classList.contains("active")) return;
+
+        const sections = Array.from(document.querySelectorAll("#menu-sections-container .menu-section"));
+        if (sections.length === 0) return;
+
+        const offset = 90;
+        let currentId = sections[0].id;
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= offset) {
+            currentId = sec.id;
+          }
+        }
+        setActiveCategoryPill(currentId);
+      }
+
+      let scrollTicking = false;
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (!scrollTicking) {
+            window.requestAnimationFrame(() => {
+              updateScrollSpy();
+              scrollTicking = false;
+            });
+            scrollTicking = true;
+          }
+        },
+        { passive: true }
+      );
+    })();
+  </script>
+</body>
+</html>
