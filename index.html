@@ -55,11 +55,12 @@
       max-width: 680px;
       margin: 14px auto 24px;
       padding: 16px 16px 28px;
-      background: rgba(253, 240, 226, 0.94);
+      background: rgba(253, 240, 226, 0.58);
       border-radius: 22px;
       box-shadow: 0 10px 36px rgba(110, 75, 58, 0.16);
       border: 1px solid rgba(255, 255, 255, 0.65);
       position: relative;
+      z-index: 1;
     }
 
     @media (max-width: 680px) {
@@ -68,6 +69,7 @@
         border-radius: 0;
         border: none;
         box-shadow: none;
+        background: rgba(253, 240, 226, 0.58);
       }
     }
 
@@ -77,10 +79,10 @@
       inset: 0;
       z-index: -1;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      grid-auto-rows: 150px;
-      gap: 8px;
-      padding: 8px;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      grid-auto-rows: 120px;
+      gap: 6px;
+      padding: 6px;
       overflow: hidden;
       pointer-events: none;
     }
@@ -89,7 +91,7 @@
       content: "";
       position: fixed;
       inset: 0;
-      background: rgba(253, 240, 226, 0.72);
+      background: rgba(253, 240, 226, 0.42);
       pointer-events: none;
     }
 
@@ -98,8 +100,9 @@
       height: 100%;
       object-fit: cover;
       border-radius: 12px;
-      filter: blur(4px);
-      transform: scale(1.04);
+      filter: blur(5px);
+      opacity: 0.48;
+      transform: scale(1.06);
       display: block;
     }
 
@@ -1088,14 +1091,16 @@
         <div class="category-nav-bar">
           <button type="button" class="cat-scroll-btn" id="cat-scroll-left" aria-label="Rolar categorias para a esquerda">‹</button>
           <div class="category-pills" id="category-pills" aria-label="Categorias do cardápio">
-            <a class="cat-pill active" href="#cat-bolos">Bolos de Festa</a>
-            <a class="cat-pill" href="#cat-tortas">Torta de Pão / Salgado</a>
+            <a class="cat-pill active" href="#cat-pao-integral">Pão Integral</a>
+            <a class="cat-pill" href="#cat-pao-recheado">Pão Recheado</a>
+            <a class="cat-pill" href="#cat-bolos-caseiros">Bolos Caseiros e Tradicionais</a>
+            <a class="cat-pill" href="#cat-roscas">Roscas de Coco</a>
+            <a class="cat-pill" href="#cat-bolos">Bolos de Festa</a>
+            <a class="cat-pill" href="#cat-tortas">Torta de Pão / Bolo Salgado</a>
             <a class="cat-pill" href="#cat-docinhos">Docinhos Gourmet</a>
+            <a class="cat-pill" href="#cat-bem-casados">Bem-casados</a>
             <a class="cat-pill" href="#cat-bombom">Bombom de Travessa</a>
             <a class="cat-pill" href="#cat-panetones">Panetones e Chocotones</a>
-            <a class="cat-pill" href="#cat-bem-casados">Bem-casados</a>
-            <a class="cat-pill" href="#cat-paes">Pães Caseiros</a>
-            <a class="cat-pill" href="#cat-bolos-caseiros">Bolos Caseiros</a>
           </div>
           <button type="button" class="cat-scroll-btn" id="cat-scroll-right" aria-label="Rolar categorias para a direita">›</button>
         </div>
@@ -1327,6 +1332,96 @@
 
       const MENU_CATEGORIES = [
         {
+          id: "cat-pao-integral",
+          title: "Pão Integral",
+          subtitle: "Escolha o sabor desejado",
+          badge: "",
+          items: [
+            {
+              id: "pao-integral",
+              name: "Pão Integral 80%",
+              note: "Sabores: Banana com canela, Passas, Linhaça, Gergelim, Granola, Aveia, Cebola, Azeitonas ou Ameixa",
+              price: 15,
+              flavors: [
+                "Banana com canela",
+                "Passas",
+                "Linhaça",
+                "Gergelim",
+                "Granola",
+                "Aveia",
+                "Cebola",
+                "Azeitonas",
+                "Ameixa"
+              ]
+            }
+          ]
+        },
+        {
+          id: "cat-pao-recheado",
+          title: "Pão Recheado",
+          subtitle: "Escolha o sabor desejado",
+          badge: "",
+          items: [
+            {
+              id: "pao-recheado",
+              name: "Pão Recheado",
+              note: "Sabores: Creme de avelã, Doce de leite ou Goiabada",
+              price: 18,
+              flavors: ["Creme de avelã", "Doce de leite", "Goiabada"]
+            }
+          ]
+        },
+        {
+          id: "cat-bolos-caseiros",
+          title: "Bolos Caseiros e Tradicionais",
+          subtitle: "Aipim, Puba, Tapioca e Tradicional qualquer sabor",
+          badge: "",
+          items: [
+            {
+              id: "bolo-aipim-pequeno",
+              name: "Bolo de Aipim, Puba e Tapioca (Pequeno)",
+              note: "Escolha o tipo desejado",
+              price: 17,
+              flavors: ["Aipim", "Puba", "Tapioca"]
+            },
+            {
+              id: "bolo-aipim-maior",
+              name: "Bolo de Aipim, Puba e Tapioca (Maior)",
+              note: "Escolha o tipo desejado",
+              price: 25,
+              flavors: ["Aipim", "Puba", "Tapioca"]
+            },
+            {
+              id: "bolo-tradicional-pequeno",
+              name: "Bolo Tradicional qualquer sabor (Pequeno)",
+              note: "Informe o sabor desejado",
+              price: 15,
+              customFlavorPlaceholder: "Ex: Chocolate, Cenoura, Milho, Laranja..."
+            },
+            {
+              id: "bolo-tradicional-maior",
+              name: "Bolo Tradicional qualquer sabor (Maior)",
+              note: "Informe o sabor desejado",
+              price: 20,
+              customFlavorPlaceholder: "Ex: Chocolate, Cenoura, Milho, Laranja..."
+            }
+          ]
+        },
+        {
+          id: "cat-roscas",
+          title: "Roscas de Coco",
+          subtitle: "",
+          badge: "",
+          items: [
+            {
+              id: "rosca-coco",
+              name: "Rosca de Coco",
+              note: "",
+              price: 18
+            }
+          ]
+        },
+        {
           id: "cat-bolos",
           title: "Bolos de Festa",
           subtitle: "",
@@ -1361,6 +1456,16 @@
           ]
         },
         {
+          id: "cat-bem-casados",
+          title: "Bem-casados",
+          subtitle: "Valores por unidade",
+          badge: "",
+          items: [
+            { id: "bem-casado-sem", name: "Bem-casado sem embalagem", note: "unidade", price: 8 },
+            { id: "bem-casado-com", name: "Bem-casado com embalagem (fita e forma de acetato)", note: "unidade", price: 12 }
+          ]
+        },
+        {
           id: "cat-bombom",
           title: "Bombom de Travessa",
           subtitle: "Travessa de 2 litros",
@@ -1387,64 +1492,6 @@
             },
             { id: "panetone-tradicional", name: "Tradicional (500g)", note: "", price: 25 }
           ]
-        },
-        {
-          id: "cat-bem-casados",
-          title: "Bem-Casados",
-          subtitle: "Valores por unidade",
-          badge: "",
-          items: [
-            { id: "bem-casado-sem", name: "Bem-casado sem embalagem", note: "unidade", price: 8 },
-            { id: "bem-casado-com", name: "Bem-casado com embalagem (fita e forma de acetato)", note: "unidade", price: 12 }
-          ]
-        },
-        {
-          id: "cat-paes",
-          title: "Pães Caseiros",
-          subtitle: "Sob encomenda / valor a confirmar",
-          badge: "",
-          items: [
-            {
-              id: "pao-integral",
-              name: "Pão Caseiro Integral 80%",
-              note: "Sob encomenda / valor a confirmar",
-              price: null,
-              flavors: [
-                "Banana com canela",
-                "Passas",
-                "Linhaça",
-                "Gergelim",
-                "Granola",
-                "Aveia",
-                "Cebola",
-                "Azeitonas",
-                "Ameixa"
-              ]
-            },
-            {
-              id: "rosca-doce",
-              name: "Rosca Doce",
-              note: "Sob encomenda / valor a confirmar",
-              price: null
-            },
-            {
-              id: "pao-recheado",
-              name: "Pão Recheado",
-              note: "Sob encomenda / valor a confirmar",
-              price: null,
-              flavors: ["Doce de leite", "Creme de avelã", "Goiabada"]
-            }
-          ]
-        },
-        {
-          id: "cat-bolos-caseiros",
-          title: "Bolos Caseiros Comuns (sob encomenda)",
-          subtitle: "Sob encomenda / valor a confirmar",
-          badge: "",
-          items: [
-            { id: "bolo-aipim", name: "Bolo de Aipim", note: "Sob encomenda / valor a confirmar", price: null },
-            { id: "bolo-puba", name: "Bolo de Puba", note: "Sob encomenda / valor a confirmar", price: null }
-          ]
         }
       ];
 
@@ -1452,6 +1499,7 @@
       const cakeCustomizations = {};
       const cakeValidationErrors = {};
       const flavorSelections = {};
+      const customFlavorValues = {};
       const allItemsById = {};
       MENU_CATEGORIES.forEach((cat) => {
         cat.items.forEach((item) => {
@@ -1730,6 +1778,34 @@
               card.appendChild(flavorBox);
             }
 
+            if (item.customFlavorPlaceholder && qty > 0) {
+              const customBox = document.createElement("div");
+              customBox.className = "cake-options";
+
+              const customWrap = document.createElement("div");
+              customWrap.style.gridColumn = "1 / -1";
+
+              const customLabel = document.createElement("label");
+              customLabel.className = "cake-field-label";
+              customLabel.htmlFor = `${item.id}-custom-flavor`;
+              customLabel.textContent = "Informe o sabor desejado";
+
+              const customInput = document.createElement("input");
+              customInput.type = "text";
+              customInput.id = `${item.id}-custom-flavor`;
+              customInput.className = "cake-field-input";
+              customInput.placeholder = item.customFlavorPlaceholder;
+              customInput.value = customFlavorValues[item.id] || "";
+              customInput.addEventListener("input", (e) => {
+                customFlavorValues[item.id] = e.target.value;
+              });
+
+              customWrap.appendChild(customLabel);
+              customWrap.appendChild(customInput);
+              customBox.appendChild(customWrap);
+              card.appendChild(customBox);
+            }
+
             list.appendChild(card);
           });
 
@@ -1893,6 +1969,11 @@
           } else if (item.flavors && item.flavors.length > 0) {
             const flv = flavorSelections[item.id] || item.flavors[0];
             left.textContent = `${item.qty}x ${item.name} — Sabor: ${flv} (${item.categoryTitle})`;
+          } else if (item.customFlavorPlaceholder) {
+            const cflv = (customFlavorValues[item.id] || "").trim();
+            left.textContent = cflv
+              ? `${item.qty}x ${item.name} — Sabor: ${cflv} (${item.categoryTitle})`
+              : `${item.qty}x ${item.name} (${item.categoryTitle})`;
           } else {
             left.textContent = `${item.qty}x ${item.name} (${item.categoryTitle})`;
           }
@@ -1982,18 +2063,22 @@
             );
             lines.push(`  Massa: ${custom.massa.trim()}`);
             lines.push(`  Recheio: ${custom.recheio.trim()}`);
-          } else if (item.isQuoteOnly) {
-            const flvText =
-              item.flavors && item.flavors.length > 0
-                ? ` — Sabor: ${flavorSelections[item.id] || item.flavors[0]}`
-                : "";
-            lines.push(
-              `• ${item.qty}x ${item.name}${flvText} (${item.categoryTitle}) — *Sob encomenda (valor a confirmar)*`
-            );
           } else {
-            lines.push(
-              `• ${item.qty}x ${item.name} (${item.categoryTitle}) — ${formatBRL(item.unitPrice)}/un. = *${formatBRL(item.subtotal)}*`
-            );
+            let flvText = "";
+            if (item.flavors && item.flavors.length > 0) {
+              flvText = ` — Sabor: ${flavorSelections[item.id] || item.flavors[0]}`;
+            } else if (item.customFlavorPlaceholder && (customFlavorValues[item.id] || "").trim()) {
+              flvText = ` — Sabor: ${customFlavorValues[item.id].trim()}`;
+            }
+            if (item.isQuoteOnly) {
+              lines.push(
+                `• ${item.qty}x ${item.name}${flvText} (${item.categoryTitle}) — *Sob encomenda (valor a confirmar)*`
+              );
+            } else {
+              lines.push(
+                `• ${item.qty}x ${item.name}${flvText} (${item.categoryTitle}) — ${formatBRL(item.unitPrice)}/un. = *${formatBRL(item.subtotal)}*`
+              );
+            }
           }
         });
 
@@ -2073,8 +2158,6 @@
 
       // Galeria e Mosaico de Fundo com todas as fotos reais da pasta FOTOS/
       const GALLERY_PHOTOS = [
-        "BEM CASADO.png",
-        "BOLO CONFEITARIA.png",
         "BOLO DE FESTA.jpg",
         "BOLOS  TRADICIONAIS.png",
         "BRIGADEIRO GOURMET FORMATURA.png",
@@ -2082,7 +2165,6 @@
         "CHOCOTONES.png",
         "CHÁ DA TARDE.jpg",
         "DOCES FINOS ANIVERSÁRIO.png",
-        "DOCES FINOS.jpg",
         "DOCES FINOS.png",
         "EMPADAS.jpg",
         "MESA DE CHÁ DA TARDE.jpg",
@@ -2158,7 +2240,7 @@
           img.className = "bg-mosaic-tile";
           img.src = `./FOTOS/${encodeURIComponent(filename)}`;
           img.alt = "";
-          img.loading = "lazy";
+          img.loading = "eager";
           img.onerror = () => {
             img.style.display = "none";
           };
